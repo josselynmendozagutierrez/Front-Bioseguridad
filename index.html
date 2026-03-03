@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html class="light" lang="es">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="description"
+        content="Guía académica sobre asepsia y antisepsia basada en estándares OMS. Trabajo educativo 2026." />
+    <title>Asepsia y Antisepsia con Descarga PDF</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700;800&amp;family=Noto+Sans:wght@400;700&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#13a4ec",
+                        "hospital-green": "#10b981",
+                        "clinical-blue": "#0369a1",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101c22",
+                    },
+                    fontFamily: {
+                        "display": ["Lexend", "sans-serif"],
+                        "sans": ["Noto Sans", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+    <style type="text/tailwindcss">
+        body {
+            font-family: 'Lexend', sans-serif;
+        }
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+        }
+        .hero-overlay {
+            background: linear-gradient(rgba(15, 23, 42, 0.85), rgba(15, 23, 42, 0.75));
+        }
+    </style>
+</head>
+
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 antialiased">
+    <nav
+        class="sticky top-0 z-50 bg-white/80 dark:bg-background-dark/80 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center gap-3 text-primary">
+                    <img 
+                        class="h-10 w-auto object-contain"
+                        src="https://docs.cientifica.edu.pe/marketing/sise/aula-virtual/sise-logo.png" 
+                        alt="Logo">
+                    <span class="font-bold text-xl tracking-tight text-slate-900 dark:text-white">Bioseguridad</span>
+                </div>
+                <div class="hidden md:flex items-center gap-8">
+                    <a class="text-sm font-medium hover:text-primary transition-colors" href="#">Inicio</a>
+                    <a class="text-sm font-medium hover:text-primary transition-colors" href="#conceptos">Conceptos</a>
+                    <a class="text-sm font-medium hover:text-primary transition-colors"
+                        href="#comparativa">Comparativa</a>
+                    <a class="text-sm font-medium hover:text-primary transition-colors" href="#spaulding">Spaulding</a>
+                </div>
+                <div class="flex items-center">
+                    <span
+                        class="text-xs font-semibold text-slate-400 uppercase tracking-widest border-l border-slate-200 dark:border-slate-700 pl-4 py-1">Creado por: Josselyn Gutierrez Mendoza</span>
+                </div>
+            </div>
+        </div>
+    </nav>
+    <header class="relative w-full overflow-hidden min-h-[600px] flex items-center bg-slate-900">
+    <div class="absolute inset-0 z-0">
+        <img 
+            alt="Quirófano estéril" 
+            class="w-full h-full object-cover object-[center_0.5%]"
+            src="https://lh3.googleusercontent.com/aida-public/AB6AXuC1-_NTyvnqOB3VQx80F5KuMDa8O_r47tsYeHtDLiPJSFXGY3G2Z0Tm4sy_Y0R8LfNrPjD2XahsIsEr1iojrU0nDP7IsnthLpc5acDHut2E8i6CiSPvt2P3MGpf3s8um1lAl7Vy-PqKQ8w8zjqLTRsST9T6i3N8e6BZmwAoot6CLVNwIJHF4_DVY9VS35KmxCHscLnDRupLJhV8BdReyp7moaSJTV7-Ax3544oSUpUShlkywM00c_oSovwU2isAG-GobqW1LDUXNl1g"
+        />
+        <div class="absolute inset-0 bg-black/50"></div>
+    </div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <span
+                class="inline-block px-4 py-1.5 mb-6 text-xs font-bold tracking-widest uppercase bg-primary/20 text-primary rounded-full border border-primary/30">
+                Formación Médica Continua
+            </span>
+            <h1 class="text-4xl md:text-6xl font-extrabold text-white mb-6 leading-tight max-w-4xl mx-auto">
+                Asepsia y Antisepsia: <br /><span class="text-primary">Pilares de la Bioseguridad</span>
+            </h1>
+            <p class="text-lg md:text-xl text-slate-300 max-w-2xl mx-auto mb-10 leading-relaxed font-light">
+                Guía académica profesional sobre protocolos de esterilización y desinfección en entornos clínicos según
+                estándares internacionales de la OMS.
+            </p>
+            <div class="flex flex-wrap justify-center gap-4">
+                <a class="bg-primary hover:bg-primary/90 text-white px-8 py-4 rounded-xl font-bold transition-all shadow-lg flex items-center gap-2"
+                    href="#introduccion">
+                    Explorar Módulos <span class="material-symbols-outlined">arrow_downward</span>
+                </a>
+                <a
+                    class="btnDescargarGuia bg-clinical-blue hover:bg-clinical-blue/90 text-white px-8 py-4 rounded-xl font-bold transition-all shadow-lg flex items-center gap-2 cursor-pointer">
+                    <span class="material-symbols-outlined">picture_as_pdf</span>
+                    Descargar Guía PDF Completa
+                </a>
+            </div>
+        </div>
+    </header>
+    <section class="py-20 bg-white dark:bg-slate-900/50" id="introduccion">
+        <div class="max-w-4xl mx-auto px-4 text-center">
+            <h2 class="text-3xl font-bold mb-8 text-slate-900 dark:text-white">Introducción a las IAAS</h2>
+            <div class="space-y-6 text-lg text-slate-600 dark:text-slate-400 leading-relaxed">
+                <p>
+                    Las <span class="text-primary font-semibold">Infecciones Asociadas a la Atención de Salud
+                        (IAAS)</span> representan un desafío crítico en la medicina moderna. Son eventos adversos que
+                    impactan directamente en la morbimortalidad de los pacientes y en los costos operativos del sistema
+                    sanitario.
+                </p>
+                <p>
+                    El cumplimiento riguroso de los estándares de la <span class="italic font-medium">Organización
+                        Mundial de la Salud (OMS)</span> en materia de asepsia y antisepsia es fundamental. Estas
+                    prácticas no son opcionales, sino imperativas éticas y técnicas para garantizar la seguridad del
+                    paciente y la eficacia de cualquier intervención clínica.
+                </p>
+            </div>
+            <div class="mt-12 flex justify-center gap-12 border-t border-slate-100 dark:border-slate-800 pt-10">
+                <div class="text-center">
+                    <div class="text-3xl font-bold text-primary">99.9%</div>
+                    <div class="text-sm text-slate-500 uppercase tracking-wider font-semibold">Eficacia Protocolaria
+                    </div>
+                </div>
+                <div class="text-center">
+                    <div class="text-3xl font-bold text-primary">OMS</div>
+                    <div class="text-sm text-slate-500 uppercase tracking-wider font-semibold">Estándar Global</div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="py-20 bg-background-light dark:bg-background-dark" id="conceptos">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-bold text-slate-900 dark:text-white mb-4">Conceptos Fundamentales</h2>
+                <div class="w-20 h-1.5 bg-primary mx-auto rounded-full"></div>
+            </div>
+            <div class="grid md:grid-cols-2 gap-8 lg:gap-12">
+                <div
+                    class="bg-white dark:bg-slate-800 rounded-2xl overflow-hidden shadow-xl border-t-4 border-clinical-blue transition-transform hover:-translate-y-1">
+                    <div class="h-48 overflow-hidden">
+                        <img alt="Equipo de esterilización autoclave"
+                            class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-500"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuBlvZ6XlllkjPLQtPLxlFkf3L6p-xs5bWiahRXqtct6RcuMdwDkvaONUEC8NTFd2-dNQiNkoogRfnkoVRgp0G_jykaoMekxxgpxKtlwKEQymq0Q6_08gL4CuAzB_aG7hQRfG461Ioq4AvoJ4SQJyo7TS3MbyvAkhIZNXAGbKAbL98Bq4stQ6E3oIwzClEUl1JmF13QddB4WCUxdzIJjyH-zwR8F-rza-Q1L7gf5P8G2lwMvF5YDm9YmI2b_QgyckhcJig-kD0UiM-U" />
+                    </div>
+                    <div class="p-8">
+                        <div class="flex items-center gap-4 mb-6">
+                            <div class="p-3 bg-clinical-blue/10 rounded-lg">
+                                <span class="material-symbols-outlined text-clinical-blue text-4xl">domain</span>
+                            </div>
+                            <div>
+                                <h3 class="text-2xl font-bold text-slate-900 dark:text-white">Asepsia</h3>
+                                <p class="text-clinical-blue font-semibold uppercase text-xs tracking-widest">El Entorno
+                                    Quirúrgico</p>
+                            </div>
+                        </div>
+                        <ul class="space-y-6">
+                            <li>
+                                <span
+                                    class="block text-sm font-bold text-slate-400 uppercase tracking-tight mb-1">Definición</span>
+                                <p class="text-slate-700 dark:text-slate-300">Conjunto de métodos aplicados para
+                                    conservar la ausencia de gérmenes en objetos o superficies.</p>
+                            </li>
+                            <li>
+                                <span class="block text-sm font-bold text-slate-400 uppercase tracking-tight mb-1">Campo
+                                    de Acción</span>
+                                <p class="text-slate-700 dark:text-slate-300">Superficies inanimadas, instrumental, aire
+                                    ambiental y textiles médicos.</p>
+                            </li>
+                            <li>
+                                <span
+                                    class="block text-sm font-bold text-slate-400 uppercase tracking-tight mb-1">Técnica
+                                    Clave</span>
+                                <div class="flex items-center gap-2 text-clinical-blue font-bold">
+                                    <span class="material-symbols-outlined text-sm">check_circle</span>
+                                    Esterilización por Autoclave
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <div
+                    class="bg-white dark:bg-slate-800 rounded-2xl overflow-hidden shadow-xl border-t-4 border-hospital-green transition-transform hover:-translate-y-1">
+                    <div class="h-48 overflow-hidden">
+                        <img alt="Lavado quirúrgico de manos"
+                            class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-500"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuChm08s9LBdWGbcyJELp2ToAkcH9qBIUSR-NyrmCvSQSIClxN9Tz144MJRdVjAV9NIMPc8mytiLqcz-ua4lVvSV5WGSvEtY7mZruEDNm2gHonto8baOKnUvtNO49rfqs2srsFTcR45nASx9JBWN2u8XG-d7Fb4hpHB6r6vuyKV0IhHZ4SReXyZ_YvWD2Xlgi5K1a5K-f8YgUpO2GfLIWxCKANzKFFvOGVa7YsLSl5g_5nA99J0z-ZZ_wLI4JhdLcLltq1em-yFXb18" />
+                    </div>
+                    <div class="p-8">
+                        <div class="flex items-center gap-4 mb-6">
+                            <div class="p-3 bg-hospital-green/10 rounded-lg">
+                                <span class="material-symbols-outlined text-hospital-green text-4xl">person_check</span>
+                            </div>
+                            <div>
+                                <h3 class="text-2xl font-bold text-slate-900 dark:text-white">Antisepsia</h3>
+                                <p class="text-hospital-green font-semibold uppercase text-xs tracking-widest">El
+                                    Paciente y Personal</p>
+                            </div>
+                        </div>
+                        <ul class="space-y-6">
+                            <li>
+                                <span
+                                    class="block text-sm font-bold text-slate-400 uppercase tracking-tight mb-1">Definición</span>
+                                <p class="text-slate-700 dark:text-slate-300">Uso de sustancias químicas para reducir la
+                                    carga microbiana en tejidos vivos.</p>
+                            </li>
+                            <li>
+                                <span class="block text-sm font-bold text-slate-400 uppercase tracking-tight mb-1">Campo
+                                    de Acción</span>
+                                <p class="text-slate-700 dark:text-slate-300">Piel intacta, heridas abiertas, mucosas y
+                                    manos del personal de salud.</p>
+                            </li>
+                            <li>
+                                <span
+                                    class="block text-sm font-bold text-slate-400 uppercase tracking-tight mb-1">Técnica
+                                    Clave</span>
+                                <div class="flex items-center gap-2 text-hospital-green font-bold">
+                                    <span class="material-symbols-outlined text-sm">check_circle</span>
+                                    Lavado quirúrgico de manos
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="py-20 bg-white dark:bg-slate-900" id="comparativa">
+        <div class="max-w-5xl mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12 text-slate-900 dark:text-white">Análisis Comparativo</h2>
+            <div class="overflow-x-auto rounded-xl shadow-2xl border border-slate-200 dark:border-slate-800">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="bg-slate-50 dark:bg-slate-800/50">
+                            <th
+                                class="p-5 font-bold text-slate-500 uppercase text-xs tracking-wider border-b border-slate-200 dark:border-slate-700">
+                                Característica</th>
+                            <th
+                                class="p-5 font-bold text-clinical-blue uppercase text-xs tracking-wider border-b border-slate-200 dark:border-slate-700">
+                                Asepsia</th>
+                            <th
+                                class="p-5 font-bold text-hospital-green uppercase text-xs tracking-wider border-b border-slate-200 dark:border-slate-700">
+                                Antisepsia</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+                        <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/30 transition-colors">
+                            <td class="p-5 font-semibold text-slate-900 dark:text-slate-200">Sujeto / Objeto</td>
+                            <td class="p-5 text-slate-600 dark:text-slate-400">Objetos inanimados y medios físicos.</td>
+                            <td class="p-5 text-slate-600 dark:text-slate-400">Tejidos vivos y mucosas.</td>
+                        </tr>
+                        <tr
+                            class="bg-slate-50/30 dark:bg-slate-800/20 hover:bg-slate-50 dark:hover:bg-slate-800/30 transition-colors">
+                            <td class="p-5 font-semibold text-slate-900 dark:text-slate-200">Objetivo</td>
+                            <td class="p-5 text-slate-600 dark:text-slate-400">Evitar la llegada de gérmenes.</td>
+                            <td class="p-5 text-slate-600 dark:text-slate-400">Destruir gérmenes presentes.</td>
+                        </tr>
+                        <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/30 transition-colors">
+                            <td class="p-5 font-semibold text-slate-900 dark:text-slate-200">Base Científica</td>
+                            <td class="p-5 text-slate-600 dark:text-slate-400">Física y Química (Esterilización).</td>
+                            <td class="p-5 text-slate-600 dark:text-slate-400">Farmacología Química (Antisépticos).</td>
+                        </tr>
+                        <tr
+                            class="bg-slate-50/30 dark:bg-slate-800/20 hover:bg-slate-50 dark:hover:bg-slate-800/30 transition-colors">
+                            <td class="p-5 font-semibold text-slate-900 dark:text-slate-200">Agentes</td>
+                            <td class="p-5 text-slate-600 dark:text-slate-400">Calor húmedo, gases, filtración.</td>
+                            <td class="p-5 text-slate-600 dark:text-slate-400">Clorhexidina, Alcohol 70%, Povidona.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+    <section class="py-20 bg-background-light dark:bg-background-dark" id="spaulding">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-bold text-slate-900 dark:text-white mb-4">Clasificación de Spaulding</h2>
+                <p class="text-slate-500 max-w-2xl mx-auto">Nivel de desinfección requerido según el riesgo de infección
+                    asociado al uso del objeto.</p>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div
+                    class="group bg-white dark:bg-slate-800 rounded-2xl shadow-lg border-b-8 border-red-500 overflow-hidden hover:shadow-2xl transition-all">
+                    <div class="bg-red-50 dark:bg-red-900/10 p-6 flex flex-col items-center">
+                        <div class="relative w-24 h-24 mb-4">
+                            <div class="absolute inset-0 bg-red-500/20 rounded-full animate-pulse"></div>
+                            <span
+                                class="material-symbols-outlined text-red-500 text-6xl absolute inset-0 flex items-center justify-center">surgical</span>
+                        </div>
+                        <span class="bg-red-100 text-red-600 text-xs font-black px-3 py-1 rounded-full">ALTO
+                            RIESGO</span>
+                    </div>
+                    <div class="p-8">
+                        <h3 class="text-xl font-bold mb-4 dark:text-white">Objetos Críticos</h3>
+                        <p class="text-sm text-slate-600 dark:text-slate-400 mb-6">Material que entra en contacto con
+                            cavidades estériles o sistema vascular.</p>
+                        <div class="space-y-3">
+                            <div
+                                class="flex items-center gap-2 text-xs font-bold text-slate-400 uppercase tracking-widest">
+                                Ejemplos</div>
+                            <ul class="text-sm space-y-2 text-slate-700 dark:text-slate-300">
+                                <li class="flex items-center gap-2"><span
+                                        class="w-1.5 h-1.5 rounded-full bg-red-500"></span> Instrumental quirúrgico</li>
+                                <li class="flex items-center gap-2"><span
+                                        class="w-1.5 h-1.5 rounded-full bg-red-500"></span> Catéteres cardíacos</li>
+                            </ul>
+                        </div>
+                        <div class="mt-8 pt-6 border-t border-slate-100 dark:border-slate-700 text-center">
+                            <span class="text-red-500 font-black text-sm uppercase">Requerido: Esterilización</span>
+                        </div>
+                    </div>
+                </div>
+                <div
+                    class="group bg-white dark:bg-slate-800 rounded-2xl shadow-lg border-b-8 border-amber-500 overflow-hidden hover:shadow-2xl transition-all">
+                    <div class="bg-amber-50 dark:bg-amber-900/10 p-6 flex flex-col items-center">
+                        <div class="relative w-24 h-24 mb-4">
+                            <div class="absolute inset-0 bg-amber-500/20 rounded-full"></div>
+                            <span
+                                class="material-symbols-outlined text-amber-500 text-6xl absolute inset-0 flex items-center justify-center">stethoscope</span>
+                        </div>
+                        <span class="bg-amber-100 text-amber-600 text-xs font-black px-3 py-1 rounded-full">RIESGO
+                            MEDIO</span>
+                    </div>
+                    <div class="p-8">
+                        <h3 class="text-xl font-bold mb-4 dark:text-white">Semicríticos</h3>
+                        <p class="text-sm text-slate-600 dark:text-slate-400 mb-6">Objetos en contacto con mucosas o
+                            piel no intacta.</p>
+                        <div class="space-y-3">
+                            <div
+                                class="flex items-center gap-2 text-xs font-bold text-slate-400 uppercase tracking-widest">
+                                Ejemplos</div>
+                            <ul class="text-sm space-y-2 text-slate-700 dark:text-slate-300">
+                                <li class="flex items-center gap-2"><span
+                                        class="w-1.5 h-1.5 rounded-full bg-amber-500"></span> Endoscopios</li>
+                                <li class="flex items-center gap-2"><span
+                                        class="w-1.5 h-1.5 rounded-full bg-amber-500"></span> Equipos respiratorios</li>
+                            </ul>
+                        </div>
+                        <div class="mt-8 pt-6 border-t border-slate-100 dark:border-slate-700 text-center">
+                            <span class="text-amber-600 font-black text-sm uppercase">Requerido: DAN (Nivel Alto)</span>
+                        </div>
+                    </div>
+                </div>
+                <div
+                    class="group bg-white dark:bg-slate-800 rounded-2xl shadow-lg border-b-8 border-hospital-green overflow-hidden hover:shadow-2xl transition-all">
+                    <div class="bg-emerald-50 dark:bg-emerald-900/10 p-6 flex flex-col items-center">
+                        <div class="relative w-24 h-24 mb-4">
+                            <div class="absolute inset-0 bg-hospital-green/20 rounded-full"></div>
+                            <span
+                                class="material-symbols-outlined text-hospital-green text-6xl absolute inset-0 flex items-center justify-center">thermometer</span>
+                        </div>
+                        <span class="bg-emerald-100 text-emerald-600 text-xs font-black px-3 py-1 rounded-full">RIESGO
+                            BAJO</span>
+                    </div>
+                    <div class="p-8">
+                        <h3 class="text-xl font-bold mb-4 dark:text-white">No Críticos</h3>
+                        <p class="text-sm text-slate-600 dark:text-slate-400 mb-6">Entran en contacto únicamente con
+                            piel intacta.</p>
+                        <div class="space-y-3">
+                            <div
+                                class="flex items-center gap-2 text-xs font-bold text-slate-400 uppercase tracking-widest">
+                                Ejemplos</div>
+                            <ul class="text-sm space-y-2 text-slate-700 dark:text-slate-300">
+                                <li class="flex items-center gap-2"><span
+                                        class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Esfigmomanómetros</li>
+                                <li class="flex items-center gap-2"><span
+                                        class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Estetoscopios</li>
+                            </ul>
+                        </div>
+                        <div class="mt-8 pt-6 border-t border-slate-100 dark:border-slate-700 text-center">
+                            <span class="text-hospital-green font-black text-sm uppercase">Requerido: Desinfección Nivel
+                                Bajo</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="py-20 bg-slate-900 text-white">
+        <div class="max-w-4xl mx-auto px-4 text-center">
+            <span class="material-symbols-outlined text-primary text-6xl mb-8">verified_user</span>
+            <h2 class="text-3xl font-bold mb-6">Conclusión Académica</h2>
+            <p class="text-xl text-slate-300 mb-10 leading-relaxed font-light">
+                La excelencia en la bioseguridad no es el resultado de un solo acto, sino de un hábito riguroso y
+                fundamentado. La formación continua en asepsia y antisepsia es el pilar que sostiene la integridad del
+                acto médico.
+            </p>
+            <div class="flex flex-col md:flex-row gap-4 justify-center items-center mb-12">
+                <button
+                    class="bg-primary hover:bg-primary/90 text-white px-10 py-4 rounded-xl font-bold transition-all w-full md:w-auto"
+                    onclick="location.href='quiz.html'">
+                    Realizar Autoevaluación
+                </button>
+            </div>
+            <div class="pt-12 border-t border-slate-800">
+                <p class="text-slate-400 mb-6 text-sm uppercase tracking-widest font-semibold">Material de Apoyo
+                    Académico</p>
+                <a
+                    class="btnDescargarGuia bg-hospital-green hover:bg-hospital-green/90 text-white px-10 py-5 rounded-full font-bold transition-all shadow-2xl flex items-center gap-3 mx-auto text-lg group cursor-pointer">
+                    <span class="material-symbols-outlined text-2xl group-hover:scale-110 transition-transform">picture_as_pdf</span>
+                    Descargar Guía PDF Completa
+                </a>
+            </div>
+        </div>
+    </section>
+    <footer class="bg-background-dark text-slate-400 py-12 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-6">
+                <div class="flex items-center gap-2 text-slate-300">
+                    <span class="material-symbols-outlined">school</span>
+                    <span class="font-bold">Trabajo académico – Bioseguridad en Salud</span>
+                </div>
+                <div class="flex gap-6 text-sm">
+                    <a class="hover:text-white"
+                        href="https://www.who.int/health-topics/international-health-regulations#tab=tab_1">Normativas
+                        OMS</a>
+                    <a class="hover:text-white"
+                        href="https://www.gob.pe/institucion/minsa/informes-publicaciones/353834-manual-de-procedimientos-y-protocolos-de-atencion-en-salud-infantil-para-centros-de-salud-y-puestos-de-salud-i-profesionales-de-salud">Protocolos
+                        Hospitalarios</a>
+                    <a class="hover:text-white" href="..." target="_blank" rel="noopener">Privacidad</a>
+                </div>
+                <div class="text-xs">
+                    © 2026 Guía de Formación Clínica Profesional
+                </div>
+                <span
+                        class="text-xs font-semibold text-slate-400 uppercase tracking-widest border-l border-slate-200 dark:border-slate-700 pl-4 py-1">Creado por: Josselyn Gutierrez Mendoza</span>
+
+            </div>
+        </div>
+    </footer>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+
+            const botones = document.querySelectorAll(".btnDescargarGuia");
+            if (botones.length === 0) return;
+
+            botones.forEach(b => b.addEventListener("click", generarPDF));
+
+            function generarPDF() {
+
+                const { jsPDF } = window.jspdf;
+                const doc = new jsPDF();
+
+                let y = 20;
+
+                doc.setFontSize(18);
+                doc.setFont("Helvetica", "bold");
+                doc.text("Guía Académica: Asepsia y Antisepsia", 20, y);
+
+                y += 12;
+                doc.setFontSize(12);
+                doc.setFont("Helvetica", "normal");
+
+                const contenido = [
+                    "1. Asepsia:",
+                    "Conjunto de medidas destinadas a prevenir la contaminación por microorganismos.",
+                    "",
+                    "2. Antisepsia:",
+                    "Uso de sustancias químicas para eliminar microorganismos en tejidos vivos.",
+                    "",
+                    "3. Clasificación de Spaulding:",
+                    "- Artículos Críticos: Requieren esterilización.",
+                    "- Artículos Semicríticos: Requieren desinfección de alto nivel.",
+                    "- Artículos No Críticos: Requieren limpieza o desinfección de bajo nivel.",
+                    "",
+                    "4. Esterilización:",
+                    "Proceso que elimina todas las formas de vida microbiana, incluidas esporas.",
+                    "",
+                    "5. Importancia:",
+                    "Previene infecciones asociadas a la atención en salud (IAAS)."
+                ];
+
+                contenido.forEach(linea => {
+
+                    if (y > 270) {
+                        doc.addPage();
+                        y = 20;
+                    }
+
+                    doc.text(linea, 20, y);
+                    y += 7;
+                });
+
+                doc.save("Guia_Asepsia_Antisepsia.pdf");
+            }
+
+        });
+    </script>
+
+</body>
+
+</html>

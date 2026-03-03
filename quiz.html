@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Cuestionario Académico | Bioseguridad en Salud</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style type="text/tailwindcss">
+        :root {
+            --primary-blue: #1E88E5;
+            --hospital-green: #10B981;
+            --bg-light: #F8FAFC;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-light);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#1E88E5",
+                        hospital: "#10B981",
+                        "background-light": "#F8FAFC",
+                        "background-dark": "#0F172A",
+                    },
+                    borderRadius: {
+                        'xl': '1rem',
+                        '2xl': '1.5rem',
+                    },
+                    boxShadow: {
+                        'custom': '0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.05)',
+                    }
+                },
+            },
+        };
+    </script>
+</head>
+<body class="bg-background-light text-slate-900 min-h-screen flex flex-col">
+<nav class="bg-white border-b border-slate-100 sticky top-0 z-50 shadow-sm">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="flex h-20 items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="flex items-center gap-3 text-primary">
+<img  class="h-10 w-auto object-contain"
+                        src="https://docs.cientifica.edu.pe/marketing/sise/aula-virtual/sise-logo.png" 
+                        alt="Logo">
+</div>
+<span class="text-xl font-extrabold text-slate-800 tracking-tight">Bioseguridad</span>
+</div>
+<div class="hidden md:flex items-center space-x-10">
+<a class="text-sm font-bold uppercase tracking-wider text-slate-600 hover:text-primary transition-colors" href="index.html">Inicio</a>
+<a class="text-sm font-bold uppercase tracking-wider text-slate-600 hover:text-primary transition-colors" href="index.html#conceptos">Conceptos</a>
+<a class="text-sm font-bold uppercase tracking-wider text-slate-600 hover:text-primary transition-colors" href="index.html#comparativa">Comparativa</a>
+<a class="text-sm font-bold uppercase tracking-wider text-slate-600 hover:text-primary transition-colors" href="index.html#spaulding">Spaulding</a>
+</div>
+<div class="flex items-center">
+<a id="btnDescargarPDF"
+   class="hidden bg-hospital hover:bg-hospital/90 text-white px-4 py-2 rounded-xl font-semibold text-sm shadow-md flex items-center gap-2 transition-all cursor-pointer">
+   <span class="material-symbols-outlined text-base">picture_as_pdf</span>
+   Descargar PDF
+</a>
+</div>
+</div>
+</nav>
+<main class="flex-grow max-w-5xl mx-auto px-4 py-12 w-full">
+<div class="mb-10 text-center">
+<span class="inline-block px-4 py-1 bg-blue-50 text-primary font-bold text-xs uppercase tracking-widest rounded-full mb-4">Evaluación de Conocimientos</span>
+<h1 class="text-3xl md:text-4xl font-black text-slate-900 mb-2">Cuestionario Académico</h1>
+<p class="text-slate-500">Mide tu comprensión sobre Asepsia, Antisepsia y Protocolos Hospitalarios</p>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+<div class="lg:col-span-4 order-2 lg:order-1">
+<div class="bg-white p-6 rounded-2xl shadow-custom border border-slate-100 space-y-6">
+<div>
+<h3 class="font-bold text-slate-800 mb-2">Tu Progreso</h3>
+<div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
+<div id="barra-progreso"
+     class="bg-hospital h-full w-2/4 transition-all duration-500">
+</div>
+</div>
+<p id="texto-progreso" class="text-sm text-slate-500 mt-2"></p>
+</div>
+<hr class="border-slate-100"/>
+<div class="space-y-4">
+<div class="flex items-center gap-3 text-sm text-slate-600">
+<span id="tema-0" class="material-symbols-outlined text-hospital">check_circle</span>
+<span>Asepsia y Antisepsia</span>
+</div>
+
+<div class="flex items-center gap-3 text-sm text-slate-900 font-semibold">
+<span id="tema-1" class="material-symbols-outlined text-primary">pending</span>
+<span>Clasificación de Spaulding</span>
+</div>
+
+<div class="flex items-center gap-3 text-sm text-slate-400">
+<span id="tema-2" class="material-symbols-outlined">radio_button_unchecked</span>
+<span>Lavado Quirúrgico</span>
+</div>
+
+<div class="flex items-center gap-3 text-sm text-slate-400">
+<span id="tema-3" class="material-symbols-outlined">radio_button_unchecked</span>
+<span>Esterilización</span>
+</div>
+</div>
+</div>
+</div>
+<div class="lg:col-span-8 order-1 lg:order-2">
+<div class="bg-white rounded-2xl shadow-custom border border-slate-100 overflow-hidden">
+<div class="p-8 border-b border-slate-50">
+<span class="text-primary font-bold text-sm">PREGUNTA</span>
+<h2 class="text-xl md:text-2xl font-bold text-slate-800 mt-2 leading-snug"></h2>
+</div>
+<div id="opciones-container" class="p-8 space-y-4"></div>
+<div class="p-8 bg-slate-50 flex flex-col sm:flex-row justify-between items-center gap-4">
+<button class="w-full sm:w-auto px-10 py-3 bg-primary text-white font-bold text-sm uppercase tracking-wider rounded-xl shadow-lg shadow-blue-500/30 hover:bg-blue-600 transition-all">Siguiente Pregunta</button>
+</div>
+</div>
+<div class="mt-6 p-5 bg-emerald-50 border border-emerald-100 rounded-2xl flex gap-4">
+<span class="material-symbols-outlined text-hospital">info</span>
+<p id="dato-academico" class="text-sm text-emerald-800">
+<strong class="font-bold">Dato Académico:</strong> Los artículos críticos son aquellos que entran en contacto con tejidos estériles o el sistema vascular.
+                    </p>
+</div>
+</div>
+</div>
+</main>
+<footer class="bg-slate-900 text-white py-16 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <!-- GRID PRINCIPAL -->
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-12">
+
+            <!-- BLOQUE LOGO + DESCRIPCIÓN -->
+            <div class="md:col-span-2">
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="bg-white p-3 rounded-xl shadow-md inline-flex items-center">
+                        <img  
+                            class="h-10 w-auto object-contain"
+                            src="https://docs.cientifica.edu.pe/marketing/sise/aula-virtual/sise-logo.png" 
+                            alt="Logo">
+                    </div>
+                    <span class="text-xl font-bold">Bioseguridad</span>
+                </div>
+
+                <p class="text-slate-400 max-w-md leading-relaxed">
+                    Trabajo académico – Bioseguridad en Salud. Plataforma dedicada a la difusión 
+                    de protocolos de asepsia y antisepsis según estándares internacionales para 
+                    la prevención de IAAS.
+                </p>
+            </div>
+
+            <!-- RECURSOS -->
+            <div>
+                <h4 class="font-bold text-white mb-6 uppercase tracking-widest text-xs">
+                    Recursos
+                </h4>
+                <ul class="space-y-4 text-slate-400">
+                    <li>
+                        <a class="hover:text-primary transition-colors"
+                           href="https://www.who.int/health-topics/international-health-regulations#tab=tab_1"
+                           target="_blank" rel="noopener">
+                            Normativas OMS
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- NAVEGACIÓN -->
+            <div>
+                <h4 class="font-bold text-white mb-6 uppercase tracking-widest text-xs">
+                    Navegación
+                </h4>
+                <ul class="space-y-4 text-slate-400">
+                    <li><a class="hover:text-primary transition-colors" href="index.html">Inicio</a></li>
+                    <li><a class="hover:text-primary transition-colors" href="index.html#conceptos">Conceptos</a></li>
+                    <li><a class="hover:text-primary transition-colors" href="index.html#comparativa">Comparativa</a></li>
+                    <li><a class="hover:text-primary transition-colors" href="index.html#spaulding">Spaulding</a></li>
+                </ul>
+            </div>
+
+        </div>
+
+        <!-- LÍNEA INFERIOR -->
+        <div class="border-t border-slate-800 mt-16 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-slate-500 text-sm">
+            <p>© 2026 Bioseguridad. Uso exclusivamente educativo.</p>
+
+            <div class="flex gap-6">
+                <a class="hover:text-white transition-colors" href="#" target="_blank" rel="noopener">
+                    Privacidad
+                </a>
+                <a class="hover:text-white transition-colors"
+                   href="https://www.linkedin.com/in/jose-carlos-cardenas-vallejos-08a2621ba/"
+                   target="_blank" rel="noopener">
+                    Contacto
+                </a>
+                <span
+                        class="text-xs font-semibold text-slate-400 uppercase tracking-widest border-l border-slate-200 dark:border-slate-700 pl-4 py-1">Creado por: Josselyn Gutierrez Mendoza</span>
+            </div>
+        </div>
+
+    </div>
+    
+</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+
+    /* ===============================
+       BANCO ACADÉMICO (20 PREGUNTAS)
+       =============================== */
+    const bancoPreguntas = [
+{
+texto: "¿Qué es la asepsia?",
+opciones: [
+"Eliminación total de microorganismos",
+"Conjunto de medidas para prevenir contaminación",
+"Uso exclusivo de antibióticos"
+],
+correcta: 1,
+dato: "La asepsia incluye técnicas como lavado de manos, uso de guantes y campos estériles."
+},
+
+{
+texto: "¿Qué es la antisepsia?",
+opciones: [
+"Eliminación de microorganismos en tejidos vivos",
+"Limpieza de superficies hospitalarias",
+"Uso de radiación UV"
+],
+correcta: 0,
+dato: "La antisepsia se aplica en piel o mucosas mediante sustancias como alcohol o clorhexidina."
+},
+
+{
+texto: "¿Qué elimina la esterilización?",
+opciones: [
+"Solo bacterias",
+"Microorganismos y esporas",
+"Solo virus"
+],
+correcta: 1,
+dato: "La esterilización elimina todas las formas de vida microbiana, incluidas esporas bacterianas."
+},
+
+{
+texto: "¿Qué artículos requieren esterilización?",
+opciones: ["Críticos","Semicríticos","No críticos"],
+correcta: 0,
+dato: "Los artículos críticos penetran tejidos estériles o sistema vascular, por eso requieren esterilización."
+},
+
+{
+texto: "¿En que tacho se eliminan los articulos punzocortantes?",
+opciones: ["Residuos comunes","Caja de Bio Seguridad","Residuos Bio Contaminados"],
+correcta: 1,
+dato: "Los tachos de biocontaminantes están diseñados para contener y gestionar de manera segura los residuos punzocortantes."
+},
+
+{
+texto: "¿Qué artículos requieren limpieza básica?",
+opciones: ["Críticos","Semicríticos","No críticos"],
+correcta: 2,
+dato: "Los artículos no críticos solo contactan piel intacta y requieren limpieza o desinfección de bajo nivel."
+},
+
+{
+texto: "¿Quién desarrolló la clasificación usada en bioseguridad?",
+opciones: ["Pasteur","Spaulding","Fleming"],
+correcta: 1,
+dato: "La clasificación de Spaulding organiza los dispositivos médicos según el riesgo de infección."
+},
+
+{
+texto: "¿Qué proceso elimina microorganismos en piel?",
+opciones: ["Antisepsia","Esterilización","Desinfección industrial"],
+correcta: 0,
+dato: "La antisepsia se realiza en tejidos vivos usando soluciones antisépticas seguras."
+},
+
+{
+texto: "¿Cuántos tipos de Lavado de Manos existen?",
+opciones: ["Clinico , Quirurgico y Social","Solo Clínico y Quirúrgico","Solo Social"],
+correcta:  0,
+dato: "El lavado clínico se realiza antes y después de contacto con pacientes, el quirúrgico es más riguroso para procedimientos invasivos, y el social es para higiene general."
+},
+
+{
+texto: "¿Qué método de esterilización es más confiable?",
+opciones: ["Vapor presurizado","Radiación UV","Desinfección química"],
+correcta: 0,
+dato: "La esterilización por vapor presurizado (autoclave) es el método más efectivo para eliminar esporas y microorganismos resistentes."
+},
+
+{
+texto: "¿Que es la Bioseguridad?",
+opciones: [
+"Conjunto de medidas para prevenir infecciones",
+"Uso de antibióticos",
+"Prácticas de limpieza doméstica"
+],
+correcta: 0,
+dato: "La bioseguridad abarca protocolos y prácticas para proteger a pacientes y personal sanitario de riesgos biológicos."
+},
+
+{
+texto: "¿Qué riesgo previene la bioseguridad?",
+opciones: [
+"Infecciones asociadas a atención en salud",
+"Dolor muscular",
+"Fatiga laboral"
+],
+correcta: 0,
+dato: "La bioseguridad reduce las IAAS protegiendo a pacientes y personal sanitario."
+},
+
+{
+texto: "¿Qué protege el lavado de manos?",
+opciones: [
+"Contra IAAS",
+"Contra radiación",
+"Contra fracturas"
+],
+correcta: 0,
+dato: "El lavado de manos es la medida más efectiva para prevenir infecciones hospitalarias."
+},
+
+{
+texto: "¿Qué desinfectante es común en piel?",
+opciones: ["Alcohol 70%","Cloro industrial","Gas ozono"],
+correcta: 0,
+dato: "El alcohol al 70% destruye membranas celulares y es ampliamente usado en antisepsia."
+},
+
+{
+texto: "¿Qué elimina esporas bacterianas?",
+opciones: ["Antisepsia","Esterilización","Limpieza mecánica"],
+correcta: 1,
+dato: "Las esporas son altamente resistentes y solo se eliminan mediante esterilización."
+},
+
+{
+texto: "¿Qué significa IAAS?",
+opciones: [
+"Infecciones asociadas a atención en salud",
+"Infecciones ambientales agrícolas",
+"Indicadores anuales sanitarios"
+],
+correcta: 0,
+dato: "Las IAAS son infecciones adquiridas durante la atención médica."
+},
+
+{
+texto: "¿Qué es un artículo semicrítico?",
+opciones: [
+"Contacta piel intacta",
+"Contacta mucosas",
+"Penetra tejidos estériles"
+],
+correcta: 1,
+dato: "Los artículos semicríticos incluyen endoscopios y sondas respiratorias."
+},
+
+{
+texto: "¿Qué es un artículo crítico?",
+opciones: [
+"Contacta piel",
+"Penetra tejidos estériles",
+"Uso administrativo"
+],
+correcta: 1,
+dato: "Ejemplos de artículos críticos son bisturís, catéteres y material quirúrgico."
+},
+
+{
+texto: "¿Qué elimina la limpieza hospitalaria?",
+opciones: [
+"Materia orgánica",
+"Esporas bacterianas",
+"Virus resistentes"
+],
+correcta: 0,
+dato: "La limpieza reduce carga microbiana eliminando suciedad y materia orgánica."
+},
+
+{
+texto: "¿Qué reduce riesgo de infecciones cruzadas?",
+opciones: [
+"Protocolos de bioseguridad",
+"Aire acondicionado",
+"Iluminación LED"
+],
+correcta: 0,
+dato: "El cumplimiento de protocolos reduce la transmisión cruzada entre pacientes."
+}
+];
+
+
+    /* ===============================
+       MODO ALEATORIO (shuffle)
+       =============================== */
+    function mezclar(array) {
+        return array.sort(() => Math.random() - 0.5);
+    }
+
+    const preguntas = mezclar([...bancoPreguntas]); // copia mezclada
+
+
+    /* ===============================
+       ESTADO
+       =============================== */
+    let indiceActual = 0;
+    let puntaje = 0;
+    let respuestasUsuario = [];
+
+    /* ===============================
+       SELECTORES (NO ROMPE TU DISEÑO)
+       =============================== */
+    const preguntaTitulo = document.querySelector("h2");
+    const opcionesContainer = document.getElementById("opciones-container");
+    const progresoTexto = document.getElementById("texto-progreso");
+    const barraProgreso = document.getElementById("barra-progreso");
+    const btnSiguiente = document.querySelector("button.bg-primary");
+
+
+    /* ===============================
+       RENDER PREGUNTA
+       =============================== */
+    function cargarPregunta() {
+    const pregunta = preguntas[indiceActual];
+    preguntaTitulo.textContent = pregunta.texto;
+    opcionesContainer.innerHTML = "";
+
+    pregunta.opciones.forEach((opcion, index) => {
+        const label = document.createElement("label");
+        label.className =
+            "group relative flex items-center p-4 rounded-xl border-2 border-slate-100 hover:border-primary/30 hover:bg-blue-50/50 cursor-pointer transition-all";
+
+        label.innerHTML = `
+            <input type="radio" name="quiz" value="${index}" class="w-5 h-5 text-primary border-slate-300 focus:ring-primary">
+            <span class="ml-4 text-slate-700 font-medium">${opcion}</span>
+        `;
+
+        opcionesContainer.appendChild(label);
+    });
+
+    // ✅ DATO DINÁMICO
+    const datoAcademico = document.getElementById("dato-academico");
+    datoAcademico.innerHTML =
+        `<strong class="font-bold">Dato Académico:</strong> ${pregunta.dato}`;
+
+    actualizarProgreso();
+    actualizarSidebar();
+}
+
+
+    /* ===============================
+       PROGRESO
+       =============================== */
+    function actualizarProgreso() {
+        const porcentaje = ((indiceActual + 1) / preguntas.length) * 100;
+        barraProgreso.style.width = porcentaje + "%";
+        progresoTexto.textContent = `Pregunta ${indiceActual + 1} de ${preguntas.length}`;
+    }
+
+/* ===============================
+   SIDEBAR DINÁMICO
+   =============================== */
+function actualizarSidebar() {
+    const temas = 4; // tienes 4 bloques
+
+    const progresoTema = Math.floor(
+        (indiceActual / preguntas.length) * temas
+    );
+
+    for (let i = 0; i < temas; i++) {
+        const icono = document.getElementById(`tema-${i}`);
+        if (!icono) continue;
+
+        if (i < progresoTema) {
+            icono.textContent = "check_circle";
+            icono.className = "material-symbols-outlined text-hospital";
+        } 
+        else if (i === progresoTema) {
+            icono.textContent = "pending";
+            icono.className = "material-symbols-outlined text-primary";
+        } 
+        else {
+            icono.textContent = "radio_button_unchecked";
+            icono.className = "material-symbols-outlined text-slate-400";
+        }
+    }
+}
+    /* ===============================
+       EVENTO SIGUIENTE
+       =============================== */
+    btnSiguiente.addEventListener("click", () => {
+        const seleccion = document.querySelector('input[name="quiz"]:checked');
+        if (!seleccion) {
+            alert("Selecciona una respuesta");
+            return;
+        }
+
+        const respuestaElegida = parseInt(seleccion.value);
+            respuestasUsuario.push(respuestaElegida);
+
+            if (respuestaElegida === preguntas[indiceActual].correcta) {
+                puntaje++;
+            }
+
+        indiceActual++;
+
+        if (indiceActual < preguntas.length) {
+            cargarPregunta();
+        } else {
+            mostrarResultado();
+        }
+    });
+
+
+    /* ===============================
+       RESULTADO FINAL
+       =============================== */
+    function mostrarResultado() {
+        preguntaTitulo.textContent = "Resultado Final";
+
+        opcionesContainer.innerHTML = `
+            <div class="text-center">
+                <p class="text-2xl font-bold text-primary mb-4">
+                    Tu puntaje: ${puntaje} / ${preguntas.length}
+                </p>
+                <button onclick="location.reload()" 
+                    class="px-6 py-3 bg-primary text-white rounded-xl font-bold">
+                    Reiniciar Cuestionario
+                </button>
+            </div>
+        `;
+
+        barraProgreso.style.width = "100%";
+        btnSiguiente.style.display = "none";
+
+    // 👇 habilitar descarga
+       document.getElementById("btnDescargarPDF").classList.remove("hidden");
+    }
+
+    cargarPregunta();
+    document.getElementById("btnDescargarPDF").addEventListener("click", generarPDF);
+
+function generarPDF() {
+    const { jsPDF } = window.jspdf;
+    const doc = new jsPDF();
+
+    let y = 20;
+
+    doc.setFontSize(16);
+    doc.setFont("Helvetica", "bold");
+    doc.text("Resultados - Cuestionario Bioseguridad", 20, y);
+
+    y += 10;
+    doc.setFontSize(12);
+    doc.setFont("Helvetica", "normal");
+    doc.text(`Puntaje obtenido: ${puntaje} / ${preguntas.length}`, 20, y);
+
+    y += 10;
+
+    preguntas.forEach((p, i) => {
+
+        if (y > 270) {
+            doc.addPage();
+            y = 20;
+        }
+
+        doc.setFont("Helvetica", "bold");
+        doc.text(`${i + 1}. ${p.texto}`, 20, y);
+        y += 6;
+
+        doc.setFont("Helvetica", "normal");
+
+        const respuestaUsuarioTexto =
+            respuestasUsuario[i] !== undefined
+                ? p.opciones[respuestasUsuario[i]]
+                : "No respondida";
+
+        const respuestaCorrecta = p.opciones[p.correcta];
+
+        doc.text(`Tu respuesta: ${respuestaUsuarioTexto}`, 25, y);
+        y += 5;
+
+        doc.text(`Respuesta correcta: ${respuestaCorrecta}`, 25, y);
+        y += 8;
+    });
+
+    doc.save("Resultados_Cuestionario_Bioseguridad.pdf");
+}
+});
+</script>
+
+</body></html>
